@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jquery Validation</title>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+
+    <!-- Name Input -->
+    <h2>Student Form</h2>
+    <input type="text" id="name" placeholder="enter your name">
+    <button id="btn">Submit</button>
+    <p id="msg"></p>
+
+    <!-- Email Input -->
+    <h2>Email Form</h2>
+    <input type="text" id="email" placeholder="enter your email">
+    <button id="btn1">Check Email</button>
+    <p id="msg1"></p>
+
+    <!-- Username Check -->
+    <h2>Username Check</h2>
+    <input type="text" id="username" placeholder="enter your username">
+    <button id="btn2">Check length</button>
+    <p id="msg2"></p>
+    
+    <script>
+
+        // <!-- name check condition !-->
+        $("#btn").click(function(){
+            var name = $("#name").val().trim();
+
+            if(name === ""){
+                $("#msg").text("name is required");
+            }else{
+                $("#msg").text("name entered successfully");
+            }
+        });
+
+        // <!-- email condition !-->
+        $("#btn").click(function(){
+            var email = $("#email").val().trim();
+            var pattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+            if(name === ""){
+                $("#msg1").text("email is valid");
+            }else{
+                $("#msg1").text("email is invalid");
+            }
+        });
+
+        // <!-- username check condition !-->
+        $("#btn2").click(function(){
+            var username = $("#username").val().trim();
+
+            if(username.length < 3){
+                $("#msg2").text("username is short");
+            }else{
+                $("#msg2").text("successfull");
+            }
+        });
+    </script>
+</body>
+</html>
